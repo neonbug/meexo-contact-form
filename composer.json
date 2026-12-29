@@ -5,8 +5,8 @@
 	"license": "MIT",
 	"type": "library",
 	"require": {
-		"php": "^8.1",
-		"illuminate/support": "^10.0",
+		"php": "^8.2",
+		"illuminate/support": "^11.0",
 		"neonbug/meexo-common": "^2.0",
 		"google/recaptcha": "^1.1"
 	},
