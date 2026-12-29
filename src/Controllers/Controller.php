@@ -3,6 +3,7 @@
 use App;
 use Mail;
 use Cache;
+use Neonbug\Common\Helpers\ItemCache;
 use Request;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
@@ -32,7 +33,7 @@ class Controller extends \App\Http\Controllers\Controller {
 		};
 		
 		$items = (!App::environment('production') ? $get_items() : 
-			Cache::rememberForever(static::PACKAGE_NAME . '::items', $get_items));
+			Cache::rememberForever(ItemCache::itemsKey(static::PACKAGE_NAME), $get_items));
 		
 		return App::make('\Neonbug\Common\Helpers\CommonHelper')
 			->loadView(static::PACKAGE_NAME, 'index', [ 'items' => $items ]);
@@ -45,7 +46,7 @@ class Controller extends \App\Http\Controllers\Controller {
 		};
 		
 		$item = (!App::environment('production') ? $get_item() : 
-			Cache::rememberForever(static::PACKAGE_NAME . '::item::' . $id, $get_item));
+			Cache::rememberForever(ItemCache::itemKey(static::PACKAGE_NAME, $id), $get_item));
 		if ($item == null)
 		{
 			abort(404);
