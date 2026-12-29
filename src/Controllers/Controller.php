@@ -4,6 +4,7 @@ use App;
 use Mail;
 use Cache;
 use Request;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class Controller extends \App\Http\Controllers\Controller {
 	
@@ -122,14 +123,17 @@ class Controller extends \App\Http\Controllers\Controller {
 		$subject = trans(static::PACKAGE_NAME . '::frontend.mail.subject', [], $admin_locale);
 		
 		$view_name = App::make('\Neonbug\Common\Helpers\CommonHelper')->resolveViewName(static::PACKAGE_NAME, 'mail');
-		Mail::send($view_name, [ 'title' => $title, 'data' => $data, 'form_config' => $form_config ], function($message) use ($item, $subject) {
-			$message->to($item->getRecepients());
-			$message->subject($subject);
-		});
-		
-		if (sizeof(Mail::failures()) > 0)
+		try
 		{
-			return [ 'success' => false, 'error_code' => 4, 'error_message' => json_encode(Mail::failures()) ];
+			Mail::send($view_name, [ 'title' => $title, 'data' => $data, 'form_config' => $form_config ], function($message) use ($item, $subject) {
+				$message->to($item->getRecepients());
+				$message->subject($subject);
+			});
+		}
+		catch (TransportExceptionInterface $ex)
+		{
+			report($ex);
+			return [ 'success' => false, 'error_code' => 4, 'error_message' => 'Mail could not be sent' ];
 		}
 		
 		return [ 'success' => true ];
