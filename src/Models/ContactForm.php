@@ -1,6 +1,8 @@
 <?php namespace Neonbug\ContactForm\Models;
 
-class ContactForm extends \Neonbug\Common\Models\BaseModel {
+class ContactForm extends \Neonbug\Common\Models\BaseModel implements \Neonbug\Common\Traits\VersionTraitInterface {
+	
+	use \Neonbug\Common\Traits\VersionTrait;
 	
 	public function getRecepients()
 	{

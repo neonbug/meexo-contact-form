@@ -22,8 +22,7 @@ class ContactFormRepository {
 	
 	public function getForAdminList()
 	{
-		$model = $this->model;
-		return $model::all();
+		return app('\Neonbug\Common\Repositories\VersionRepository')->queryItems($this->model)->get();
 	}
 	
 	public function structuredItemsForConfigDropdown()
