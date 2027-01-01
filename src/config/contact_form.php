@@ -1,6 +1,18 @@
 <?php return [
 	
 	'model' => '\Neonbug\ContactForm\Models\ContactForm', 
+
+	/*
+	|--------------------------------------------------------------------------
+	| Versions
+	|--------------------------------------------------------------------------
+	|
+	| Set this to TRUE, if you want to keep all versions of each item. Editors
+	| can then save drafts and choose which version is live.
+	|
+	*/
+
+	'versioning' => false,
 	'supports_preview' => false, 
 	
 	'list' => [

@@ -221,6 +221,8 @@ class ServiceProvider extends \Neonbug\Common\Providers\BaseServiceProvider {
 				'as'   => static::PREFIX . '::admin::check-slug', 
 				'uses' => static::ADMIN_CONTROLLER . '@adminCheckSlugPost'
 			]);
+
+			$this->setVersionRoutes($router);
 		});
 
 		parent::boot();
@@ -267,6 +269,8 @@ class ServiceProvider extends \Neonbug\Common\Providers\BaseServiceProvider {
 	 */
 	public function register()
 	{
+		$this->registerVersions(config('neonbug.contact_form.model'));
+
 		//===========
 		//== BINDS ==
 		//===========
